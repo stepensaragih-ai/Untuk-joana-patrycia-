@@ -1,0 +1,173 @@
+<!DOCTYPE html>
+<html>
+<head>
+  <title>Untuk Joana 💖</title>
+  <style>
+    body {
+      margin: 0;
+      font-family: 'Segoe UI', sans-serif;
+      background: linear-gradient(135deg, #ffdde1, #ee9ca7);
+      height: 100vh;
+      overflow: hidden;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      text-align: center;
+      color: white;
+    }
+
+    .container {
+      animation: fadeIn 2s ease;
+    }
+
+    h1 {
+      font-size: 30px;
+    }
+
+    #text {
+      font-size: 20px;
+      min-height: 60px;
+      margin: 20px;
+    }
+
+    .btn {
+      padding: 12px 20px;
+      border: none;
+      border-radius: 20px;
+      margin: 10px;
+      font-size: 16px;
+      cursor: pointer;
+      transition: 0.3s;
+    }
+
+    .yes {
+      background: white;
+      color: #ff4d6d;
+    }
+
+    .no {
+      background: transparent;
+      border: 2px solid white;
+      color: white;
+      position: absolute;
+    }
+
+    .btn:hover {
+      transform: scale(1.1);
+    }
+
+    .heart {
+      position: fixed;
+      color: rgba(255,255,255,0.8);
+      font-size: 20px;
+      animation: floatUp linear infinite;
+    }
+
+    @keyframes floatUp {
+      from { transform: translateY(100vh); }
+      to { transform: translateY(-10vh); }
+    }
+
+    @keyframes fadeIn {
+      from {opacity: 0;}
+      to {opacity: 1;}
+    }
+
+    img {
+      margin-top: 20px;
+      border-radius: 20px;
+      width: 220px;
+      box-shadow: 0 0 20px rgba(255,255,255,0.5);
+      animation: fadeIn 2s ease;
+    }
+  </style>
+</head>
+<body>
+
+<!-- 🎵 Musik langsung ke lirik -->
+<iframe width="0" height="0"
+src="https://www.youtube.com/embed/2Vv-BfVoq4g?start=43&autoplay=1&loop=1&playlist=2Vv-BfVoq4g"
+frameborder="0" allow="autoplay"></iframe>
+
+<div class="container">
+  <h1>Hai Joana Patrycia 💖</h1>
+  <div id="text"></div>
+
+  <button class="btn yes" onclick="nextText()">Klik pelan ya 😳</button>
+
+  <div id="buttons" style="display:none;">
+    <button class="btn yes" onclick="yesClick()">Mau banget 😍</button>
+    <button class="btn no" id="noBtn" onmouseover="moveButton()">Gamau 😝</button>
+  </div>
+</div>
+
+<script>
+  const messages = [
+    "Aku cuma mau bilang sesuatu...",
+    "Mungkin ini sederhana...",
+    "Tapi ini penting buat aku 😆",
+    "Sejak kenal kam...",
+    "Hari-hari aku jadi lebih berwarna 💕",
+    "Aku nyaman banget sama kam 🥺",
+    "Jadi...",
+    "Kam mau terus sama aku nggak? ❤️"
+  ];
+
+  let i = 0;
+
+  function nextText() {
+    if (i < messages.length) {
+      typeEffect(messages[i]);
+      i++;
+    } else {
+      document.getElementById("buttons").style.display = "block";
+    }
+  }
+
+  function typeEffect(text) {
+    let index = 0;
+    const speed = 40;
+    const textDiv = document.getElementById("text");
+    textDiv.innerHTML = "";
+
+    function typing() {
+      if (index < text.length) {
+        textDiv.innerHTML += text.charAt(index);
+        index++;
+        setTimeout(typing, speed);
+      }
+    }
+
+    typing();
+  }
+
+  function moveButton() {
+    var btn = document.getElementById("noBtn");
+    btn.style.top = Math.random() * window.innerHeight + "px";
+    btn.style.left = Math.random() * window.innerWidth + "px";
+  }
+
+  function yesClick() {
+    document.body.innerHTML = `
+      <h1 style="color:white">Aku sayang kam, Joana Patrycia ❤️</h1>
+      <p style="color:white">Sekarang kam resmi nggak bisa kabur 😆💕</p>
+      <img src="https://i.imgur.com/R4ykFMW.jpeg">
+    `;
+  }
+
+  function createHeart() {
+    const heart = document.createElement("div");
+    heart.classList.add("heart");
+    heart.innerHTML = "💖";
+    heart.style.left = Math.random() * 100 + "vw";
+    heart.style.animationDuration = (Math.random() * 3 + 3) + "s";
+    document.body.appendChild(heart);
+
+    setTimeout(() => heart.remove(), 6000);
+  }
+
+  setInterval(createHeart, 400);
+</script>
+
+</body>
+</html>
